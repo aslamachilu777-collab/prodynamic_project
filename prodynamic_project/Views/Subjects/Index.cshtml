@@ -1,0 +1,31 @@
+﻿@model IEnumerable<prodynamic_project.Models.Subject>
+@{
+    ViewData["Title"] = "Subjects";
+}
+
+<h2>Subjects</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Add Subject</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Subject Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.SubjectName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.SubjectKey" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.SubjectKey" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
